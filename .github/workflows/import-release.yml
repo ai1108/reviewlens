@@ -1,0 +1,31 @@
+name: Import ReviewLens V1.4 release
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract approved public release
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive=ReviewLens_Public_V1.4_Deployment.zip
+          test -f "$archive"
+          unzip -tq "$archive"
+          unzip -oq "$archive"
+          test -f index.html
+          test -f .nojekyll
+          test -f assets/fonts/faces.css
+          test -f data/manifest.json
+          test -f map/index.html
+          node --check app.js
+          node --check map/app.js
+          git rm -- "$archive"
+          git add --all
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Import approved ReviewLens Public V1.4 website'
+          git push origin HEAD:main
