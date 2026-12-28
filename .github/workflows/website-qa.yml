@@ -1,0 +1,97 @@
+name: ReviewLens live desktop and mobile QA
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Install Playwright Chromium
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Test public website in real Chromium
+        run: |
+          mkdir -p qa-screenshots
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright, expect
+          from pathlib import Path
+          import json
+          base = 'https://ai1108.github.io/reviewlens/'
+          outcomes = []
+          with sync_playwright() as pw:
+              browser = pw.chromium.launch()
+              for w,h in [(1440,900),(768,1024),(390,844),(320,700)]:
+                  page = browser.new_page(viewport={'width':w,'height':h},has_touch=w<=768,is_mobile=w<=768,device_scale_factor=1)
+                  errors=[]
+                  page.on('pageerror',lambda e: errors.append(str(e)))
+                  page.on('response',lambda r: errors.append(f'{r.status} {r.url}') if r.status>=400 and r.url.startswith(base) else None)
+                  def shot(label):
+                      page.screenshot(path=f'qa-screenshots/{w}-{label}.png',animations='disabled')
+                  def width_check(label):
+                      dims=page.evaluate('({width:innerWidth,document:document.documentElement.scrollWidth})')
+                      assert dims['document']<=dims['width']+2, (label,dims)
+                  try:
+                      res=page.goto(base,wait_until='networkidle',timeout=60000)
+                      assert res.status==200
+                      for step in range(1,5):
+                          expect(page.locator('#tour')).to_be_visible()
+                          expect(page.locator('.tour-dialog')).to_be_visible()
+                          page.wait_for_timeout(250)
+                          shot(f'tour-{step}')
+                          width_check(f'tour-{step}')
+                          if step==4: page.get_by_role('button',name='開始探索').click()
+                          else: page.get_by_role('button',name='下一步').click()
+                      expect(page.locator('#tour')).to_be_hidden()
+                      page.wait_for_timeout(350)
+                      fonts=page.evaluate('''async () => {await document.fonts.ready;const a=await document.fonts.load('400 20px "BI Serif TC"','噪髒擾膩');const b=await document.fonts.load('700 20px "BI Serif TC"','噪髒擾膩');return {regular:a.map(f=>f.status),bold:b.map(f=>f.status),css:getComputedStyle(document.body).fontFamily}}''')
+                      assert fonts['regular'] and fonts['bold'] and all(x=='loaded' for x in fonts['regular']+fonts['bold']), fonts
+                      shot('home')
+                      page.locator('#q').fill('圓山大飯店')
+                      page.locator('#search-btn').click()
+                      expect(page.locator('#match-count')).to_have_text('1 間住宿')
+                      page.locator('#results').get_by_role('button',name='查看住宿分析').click()
+                      expect(page.locator('#home-analysis')).to_contain_text('1,465')
+                      width_check('overview')
+                      page.locator('#home-analysis').scroll_into_view_if_needed()
+                      shot('overview')
+                      for tab,expected in [('優缺點','整體評論摘要'),('爭議','15 組正反觀點')]:
+                          page.locator('#home-analysis').get_by_role('button',name=tab,exact=True).click()
+                          expect(page.locator('#home-analysis')).to_contain_text(expected)
+                          width_check(tab)
+                          shot(tab)
+                      page.locator('#quick-q').fill('交通方便嗎')
+                      page.locator('#home-ai').get_by_role('button',name='查詢評論').click()
+                      expect(page.get_by_text('評論分析查詢結果',exact=True)).to_be_visible()
+                      expect(page.get_by_text('飯店提供的接駁車往返捷運站非常方便')).to_be_visible()
+                      width_check('query')
+                      shot('query')
+                      page.get_by_role('link',name='飯店探索',exact=True).click()
+                      expect(page.get_by_role('heading',name='飯店探索',exact=True)).to_be_visible()
+                      width_check('explore')
+                      shot('explore')
+                      page.get_by_role('link',name='關於研究',exact=True).click()
+                      expect(page.get_by_role('heading',name='關於研究',exact=True)).to_be_visible()
+                      width_check('research')
+                      shot('research')
+                      assert not errors, errors
+                      outcomes.append({'viewport':f'{w}x{h}','status':'PASS','fonts':fonts})
+                  except Exception as e:
+                      outcomes.append({'viewport':f'{w}x{h}','status':'FAIL','error':str(e),'page_errors':errors})
+                      shot('failure')
+                  finally:
+                      page.close()
+              browser.close()
+          Path('qa-screenshots/results.json').write_text(json.dumps(outcomes,ensure_ascii=False,indent=2))
+          print(json.dumps(outcomes,ensure_ascii=False,indent=2))
+          assert all(r['status']=='PASS' for r in outcomes)
+          PY
+      - name: Save QA screenshots and results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reviewlens-browser-qa
+          path: qa-screenshots/
+          retention-days: 30
