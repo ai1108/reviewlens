@@ -1,0 +1,44 @@
+{
+  "old_unicode": 515,
+  "source_unicode": 20748,
+  "new_unicode": 2726,
+  "corpus": {
+    "網站固定文案與程式": {
+      "required": 818,
+      "old_missing": 335,
+      "new_missing": 0,
+      "missing_chars": ""
+    },
+    "照護與醫療名冊": {
+      "required": 1730,
+      "old_missing": 1376,
+      "new_missing": 0,
+      "missing_chars": ""
+    },
+    "高齡風向": {
+      "required": 1783,
+      "old_missing": 1299,
+      "new_missing": 0,
+      "missing_chars": ""
+    },
+    "分級研判資料": {
+      "required": 225,
+      "old_missing": 27,
+      "new_missing": 0,
+      "missing_chars": ""
+    },
+    "行政區與模型": {
+      "required": 331,
+      "old_missing": 25,
+      "new_missing": 0,
+      "missing_chars": ""
+    },
+    "整體": {
+      "required": 2544,
+      "old_missing": 2045,
+      "new_missing": 0,
+      "missing_chars": ""
+    }
+  },
+  "other_uncovered": "∼▾☰✕✦�"
+}

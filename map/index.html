@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#FFFBF4"><title>ReviewLens｜台北住宿探索</title><link rel="stylesheet" href="../assets/fonts/faces.css"><link rel="stylesheet" href="../assets/fonts/latin.css"><link rel="stylesheet" href="style.css"></head>
+<body class="embedded-map">
+<header><div class="brand"><div class="brand-icon"></div><span>ReviewLens</span></div><nav><a href="#explore" class="active">台北住宿探索</a></nav><button id="favToggle" class="fav">♡ 我的收藏 <b id="favCount">0</b></button></header>
+<main id="explore">
+<section class="intro"><div><h1>台北住宿探索</h1><p>從城市街角出發，找到值得深入了解的住宿</p></div><div class="summary"><div><strong>20</strong><span>研究住宿</span></div><div><strong id="totalReviews"></strong><span>資料集評論</span></div><div><strong id="districtTotal"></strong><span>涵蓋行政區</span></div></div></section>
+<section class="workspace">
+<aside class="sidebar">
+<div class="filters"><h2>探索住宿</h2><label class="search"><span>⌕</span><input id="query" type="search" placeholder="搜尋飯店名稱、行政區" aria-label="搜尋飯店名稱、行政區"></label>
+<div class="selects"><select id="city" aria-label="選擇縣市"><option value="">所有縣市</option><option>臺北市</option><option>新北市</option></select><select id="district" aria-label="選擇行政區"><option value="">所有行政區</option></select></div>
+<div class="resultline"><span id="resultCount"></span><select id="sort" aria-label="排序"><option value="reviews">評論數排序</option><option value="name">名稱排序</option></select></div></div>
+<div id="hotelList" class="hotel-list"></div>
+</aside>
+<div class="map-panel">
+<div class="map-top"><div><p>點選標記，即可在首頁查看住宿分析</p></div><div class="map-modes"><button id="illustrated" class="chosen">手繪地圖</button><button id="street">街道底圖</button></div></div>
+<div id="map" role="region" aria-label="住宿互動地圖" tabindex="0">
+<canvas id="base"></canvas><div id="tiles"></div><div id="decor"></div><div id="markers"></div>
+<div class="compass"><span>北</span><b>▲</b></div>
+<div class="zoom-controls"><button id="plus" aria-label="放大">+</button><button id="minus" aria-label="縮小">−</button><button id="reset" aria-label="顯示所有住宿" title="顯示所有住宿">⌂</button></div>
+<div class="legend"><span class="legend-dot"></span> 住宿標記 <span class="legend-cluster">3</span> 多間住宿</div>
+<div id="scale" class="scale"></div><div class="mapnote" id="mapnote">手繪示意底圖｜住宿標記依提供座標定位</div>
+<div id="popup" class="popup" hidden></div>
+</div>
+<div class="map-footer"><span>資料來源：Mendeley Data（Agoda &amp; Trip.com Taipei Hotels）及提供的飯店名單</span><span>縮放或拖曳地圖以探索更多區域</span></div>
+</div>
+</section>
+<footer>ReviewLens · Every Window, A Different Story <span>研究資料非即時評論；飯店座標與連結尚待正式上線前複核</span></footer>
+</main><script src="../data/catalog.js"></script><script src="app.js"></script></body></html>
