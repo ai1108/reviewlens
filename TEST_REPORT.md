@@ -13,3 +13,10 @@
 - BLOCKED：工作環境的 Chromium 執行檔缺失；獨立瀏覽器嘗試本機預覽遭連線拒絕。桌面、手機瀏覽器實際截圖、版面溢出、字型渲染與觸控操作尚未驗收
 - BLOCKED：GitHub CLI 未登入；未建立 repository、未推送、未部署。必須先完成實際視覺驗收
 - PASS：追加發布包全部 109 個 HTTP 資源逐位元比對；原始網站 JS、HTML、主樣式、研究資料及圖像未變更；新增字型 CSS 規則與說明文件。
+
+## 正式上線後追加驗收（2026-12-28）
+- PASS：GitHub Pages 部署及 HTTPS，正式 URL 可開啟，部署紀錄：https://github.com/ai1108/reviewlens/actions/runs/52309802791
+- PASS：正式站桌面 Chromium 實際畫面及導覽、搜尋、總覽、優缺點、爭議、評論智慧查詢、收藏、住宿比較與研究頁操作。
+- PASS：GitHub Actions Playwright Chromium 測試，1440×900、768×1024、390×844、320×700，字型正常／粗體載入、版面寬度、核心功能檢查均通過；45 份截圖與結果檔案已保存於工作流程 artifact。https://github.com/ai1108/reviewlens/actions/runs/52310679877
+- 限制：手機驗收是 Chromium 模擬尺寸，非實體 iPhone 或 Android；截圖 artifact 已產出，但本次未能下載檢視手機截圖。
+- 上方 BLOCKED 記錄為部署前歷史狀態，正式上線後已有上述進展。

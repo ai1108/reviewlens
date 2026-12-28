@@ -2,6 +2,8 @@
 
 **東吳大學｜人工智慧概論｜B08 組期末專題 · V1.4**
 
+**正式網站：[ai1108.github.io/reviewlens/](https://ai1108.github.io/reviewlens/)** · [部署紀錄](https://github.com/ai1108/reviewlens/actions/runs/52309802791) · [多裝置驗收](https://github.com/ai1108/reviewlens/actions/runs/52310679877)
+
 ReviewLens 是一個以旅客歷史住宿評論為基礎的互動式研究成果平台。我們結合自然語言處理、文字向量化、階層式分群、面向情緒分析、生成式摘要及檢索增強生成（RAG）實驗，將分散的大量評論整理為可比較的住宿面向、正反觀點及可追溯的證據索引，協助旅客依自身需求理解住宿特色與可能的取捨。
 
 本平台不是訂房平台、住宿品質排行榜或即時 AI 聊天機器人。
